@@ -92,6 +92,18 @@ namespace TEngine.Editor.UI
             new ScriptGenerateRuler("m_tmpDropdown", UIComponentName.TMP_Dropdown),
             new ScriptGenerateRuler("m_tmp",UIComponentName.TextMeshProUGUI),
 #endif
+            new ScriptGenerateRuler("m_krchimg",UIComponentName.RichImage),
+            new ScriptGenerateRuler("m_kimg",UIComponentName.KImage),
+            new ScriptGenerateRuler("m_krimg",UIComponentName.KRawImage),
+            new ScriptGenerateRuler("m_ktgraph",UIComponentName.TransparentGraphic),
+            new ScriptGenerateRuler("m_klab",UIComponentName.KLabel),
+            new ScriptGenerateRuler("m_kbtn",UIComponentName.KButton),
+            new ScriptGenerateRuler("m_kinput",UIComponentName.KInputField),
+            new ScriptGenerateRuler("m_ktgl",UIComponentName.KToggle),
+            new ScriptGenerateRuler("m_ktglgrp",UIComponentName.KToggleGroup),
+            new ScriptGenerateRuler("m_kslider",UIComponentName.KSlider),
+            new ScriptGenerateRuler("m_kdrop",UIComponentName.KDropdown),
+            new ScriptGenerateRuler("m_kboard",UIComponentName.KFocusBoard),
         };
 
         public List<ScriptGenerateRuler> ScriptGenerateRule => scriptGenerateRule;

@@ -3,11 +3,15 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using GameLogic;
+using GameLogic.Kiwi.UI;
+
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+
+using Dropdown = UnityEngine.UI.Dropdown;
 
 namespace TEngine.Editor.UI
 {
@@ -151,6 +155,7 @@ namespace TEngine.Editor.UI
                 strFile.AppendLine("using UnityEngine;");
                 strFile.AppendLine("using UnityEngine.UI;");
                 strFile.AppendLine("using TEngine;");
+                strFile.AppendLine("using GameLogic.Kiwi.UI;");
                 strFile.AppendLine();
                 strFile.AppendLine($"namespace {ScriptGeneratorSetting.GetUINameSpace()}");
                 strFile.AppendLine("{");
@@ -388,6 +393,7 @@ namespace TEngine.Editor.UI
             strFile.AppendLine("using UnityEngine;");
             strFile.AppendLine("using UnityEngine.UI;");
             strFile.AppendLine("using TEngine;");
+            strFile.AppendLine("using GameLogic.Kiwi.UI;");
             strFile.AppendLine();
             strFile.AppendLine($"namespace {ScriptGeneratorSetting.GetUINameSpace()}");
             strFile.AppendLine("{");
@@ -696,6 +702,19 @@ namespace TEngine.Editor.UI
                 UIComponentName.TMP_Dropdown => typeof(TMP_Dropdown),
                 UIComponentName.TextMeshProUGUI => typeof(TextMeshProUGUI),
 #endif
+                UIComponentName.RichImage          => typeof(RichImage),
+                UIComponentName.KImage             => typeof(KImage),
+                UIComponentName.KRawImage          => typeof(KRawImage),
+                UIComponentName.TransparentGraphic => typeof(TransparentGraphic),
+                UIComponentName.KLabel             => typeof(KLabel),
+                UIComponentName.KButton            => typeof(KButton),
+                UIComponentName.KInputField        => typeof(KInputField),
+                UIComponentName.KToggle            => typeof(KToggle),
+                UIComponentName.KToggleGroup       => typeof(KToggleGroup),
+                UIComponentName.KSlider            => typeof(KSlider),
+                UIComponentName.KDropdown          => typeof(KDropdown),
+                UIComponentName.KFocusBoard        => typeof(KFocusBoard),
+                
                 _ => null,
             };
         }

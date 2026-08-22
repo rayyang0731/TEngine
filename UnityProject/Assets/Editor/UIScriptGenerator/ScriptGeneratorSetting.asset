@@ -94,3 +94,39 @@ MonoBehaviour:
   - uiElementRegex: m_tmp
     componentName: 19
     isUIWidget: 0
+  - uiElementRegex: m_krchimg
+    componentName: 24
+    isUIWidget: 0
+  - uiElementRegex: m_kimg
+    componentName: 25
+    isUIWidget: 0
+  - uiElementRegex: m_krimg
+    componentName: 26
+    isUIWidget: 0
+  - uiElementRegex: m_ktgraph
+    componentName: 27
+    isUIWidget: 0
+  - uiElementRegex: m_klab
+    componentName: 28
+    isUIWidget: 0
+  - uiElementRegex: m_kbtn
+    componentName: 29
+    isUIWidget: 0
+  - uiElementRegex: m_kinput
+    componentName: 30
+    isUIWidget: 0
+  - uiElementRegex: m_ktglgrp
+    componentName: 32
+    isUIWidget: 0
+  - uiElementRegex: m_ktgl
+    componentName: 31
+    isUIWidget: 0
+  - uiElementRegex: m_kslider
+    componentName: 33
+    isUIWidget: 0
+  - uiElementRegex: m_kdrop
+    componentName: 34
+    isUIWidget: 0
+  - uiElementRegex: m_kboard
+    componentName: 35
+    isUIWidget: 0

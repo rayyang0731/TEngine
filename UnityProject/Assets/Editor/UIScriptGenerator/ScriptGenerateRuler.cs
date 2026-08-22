@@ -96,5 +96,17 @@ namespace TEngine.Editor.UI
         Dropdown,
         TMP_InputField,
         TMP_Dropdown,
+        RichImage,
+        KImage,
+        KRawImage,
+        TransparentGraphic,
+        KLabel,
+        KButton,
+        KInputField,
+        KToggle,
+        KToggleGroup,
+        KSlider,
+        KDropdown,
+        KFocusBoard,
     }
 }
