@@ -10,8 +10,7 @@ namespace GameLogic.Kiwi.UI
 	/// </summary>
 	[ HideMonoScript ]
 	[ RequireComponent(typeof(RectTransform)) ]
-	[ AddComponentMenu("Kiwi UI/UIElement") ]
-	public partial class UIElement : UIBehaviour
+	public abstract partial class UIElement : UIBehaviour
 	{
 		private RectTransform _rectTransform;
 
