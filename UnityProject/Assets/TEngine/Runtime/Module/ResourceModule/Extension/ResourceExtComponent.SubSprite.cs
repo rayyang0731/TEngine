@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace TEngine
         private readonly Dictionary<string, SubAssetsHandle> _subAssetsHandles = new Dictionary<string, SubAssetsHandle>();
         private readonly Dictionary<string, int> _subSpriteReferences = new Dictionary<string, int>();
 
-        public async UniTask SetSubSprite(Image image, string location, string spriteName, bool setNativeSize = false, CancellationToken cancellationToken = default)
+        public async UniTask SetSubSprite(Image image, string location, string spriteName, bool setNativeSize = false, Action<Image> callback = null, CancellationToken cancellationToken = default)
         {
             var subSprite = await GetSubSpriteImp(location, spriteName, cancellationToken);
 
@@ -31,6 +32,8 @@ namespace TEngine
                 image.SetNativeSize();
             }
             AddReference(image.gameObject, location);
+
+            callback?.Invoke(image);
         }
         
         public async UniTask SetSubSprite(SpriteRenderer spriteRenderer, string location, string spriteName, CancellationToken cancellationToken = default)

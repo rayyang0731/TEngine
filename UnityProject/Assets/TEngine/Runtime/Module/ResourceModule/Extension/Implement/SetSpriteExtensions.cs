@@ -39,10 +39,11 @@ public static class SetSpriteExtensions
     /// <param name="location">资源定位地址。</param>
     /// <param name="spriteName">子图片名称。</param>
     /// <param name="setNativeSize">是否使用原始分辨率。</param>
+    /// <param name="callback">设置完Sprite的回调</param>
     /// <param name="cancellationToken">取消设置资源的Token。</param>
-    public static void SetSubSprite(this Image image, string location, string spriteName, bool setNativeSize = false, CancellationToken cancellationToken = default)
+    public static void SetSubSprite(this Image image, string location, string spriteName, bool setNativeSize = false, Action<Image> callback = null, CancellationToken cancellationToken = default)
     {
-        ResourceExtComponent.Instance.SetSubSprite(image, location, spriteName, setNativeSize, cancellationToken).Forget();
+        ResourceExtComponent.Instance.SetSubSprite(image, location, spriteName, setNativeSize, callback, cancellationToken).Forget();
     }
     
     /// <summary>
