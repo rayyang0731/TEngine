@@ -10,31 +10,7 @@ namespace GameLogic.Kiwi
 	/// </summary>
 	public static class TimeUtility
 	{
-		/// <summary>
-		/// Unix 纪元时间
-		/// <para>1970 年 01 月 01 日 0 时 0 分 0 秒</para>
-		/// </summary>
-		public static DateTime UnixTime { get; } = new(1970, 1, 1, 0, 0, 0);
-
-		#region 获取当前时间相关函数
-
-		/// <summary>
-		/// 获取当前 UTC 时间
-		/// </summary>
-		/// <returns>当前 UTC 时间</returns>
-		public static DateTime GetCurrentUtcTime()
-		{
-			return DateTime.UtcNow;
-		}
-
-		/// <summary>
-		/// 获取当前本地时间
-		/// </summary>
-		/// <returns>当前本地时间</returns>
-		public static DateTime GetCurrentLocalTime()
-		{
-			return DateTime.Now;
-		}
+		#region Unix 时间戳相关函数
 
 		/// <summary>
 		/// 获取 Unix 时间戳
@@ -47,30 +23,6 @@ namespace GameLogic.Kiwi
 			return isMilliseconds
 				? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
 				: DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-		}
-
-		#endregion
-
-		#region 时间转换相关函数
-
-		/// <summary>
-		/// 将 UTC 时间转换为本地时间
-		/// </summary>
-		/// <param name="utcTime">要转换的 UTC 时间</param>
-		/// <returns>转换后的本地时间</returns>
-		public static DateTime ConvertUtcToLocal(DateTime utcTime)
-		{
-			return utcTime.ToLocalTime();
-		}
-
-		/// <summary>
-		/// 将本地时间转换为 UTC 时间
-		/// </summary>
-		/// <param name="localTime">要转换的本地时间</param>
-		/// <returns>转换后的 UTC 时间</returns>
-		public static DateTime ConvertLocalToUtc(DateTime localTime)
-		{
-			return localTime.ToUniversalTime();
 		}
 
 		/// <summary>
@@ -99,10 +51,10 @@ namespace GameLogic.Kiwi
 
 		/// <summary>
 		/// 将 DateTime 转换为 Unix 时间戳
-		/// <para>单位 : 秒</para>
+		/// <para>单位 : 毫秒</para>
 		/// </summary>
 		/// <param name="dateTime">要转换的时间</param>
-		/// <returns>转换后的秒级 Unix 时间戳</returns>
+		/// <returns>转换后的毫秒级 Unix 时间戳</returns>
 		public static long ConvertDateTimeToUnixTimestampMilliseconds(DateTime dateTime)
 		{
 			return ((DateTimeOffset) dateTime).ToUnixTimeMilliseconds();
@@ -124,120 +76,15 @@ namespace GameLogic.Kiwi
 		}
 
 		/// <summary>
-		/// 获取两个日期之间的小时差
-		/// </summary>
-		/// <param name="startDate">开始日期</param>
-		/// <param name="endDate">结束日期</param>
-		/// <returns>两个日期之间的小时差</returns>
-		public static int GetHoursDifference(DateTime startDate, DateTime endDate)
-		{
-			return (endDate.Date - startDate.Date).Hours;
-		}
-
-		/// <summary>
-		/// 获取两个日期之间的分钟差
-		/// </summary>
-		/// <param name="startDate">开始日期</param>
-		/// <param name="endDate">结束日期</param>
-		/// <returns>两个日期之间的分钟差</returns>
-		public static int GetMinutesDifference(DateTime startDate, DateTime endDate)
-		{
-			return (endDate.Date - startDate.Date).Minutes;
-		}
-
-		/// <summary>
-		/// 获取两个日期之间的秒数差
-		/// </summary>
-		/// <param name="startDate">开始日期</param>
-		/// <param name="endDate">结束日期</param>
-		/// <returns>两个日期之间的秒数差</returns>
-		public static int GetSecondsDifference(DateTime startDate, DateTime endDate)
-		{
-			return (endDate.Date - startDate.Date).Seconds;
-		}
-
-		/// <summary>
-		/// 获取两个日期之间的毫秒差
-		/// </summary>
-		/// <param name="startDate">开始日期</param>
-		/// <param name="endDate">结束日期</param>
-		/// <returns>两个日期之间的毫秒差</returns>
-		public static int GetMillisecondsDifference(DateTime startDate, DateTime endDate)
-		{
-			return (endDate.Date - startDate.Date).Milliseconds;
-		}
-
-		/// <summary>
 		/// 获取时间为一年中的第几周
+		/// <para>周规则 : 1 月 1 日所在周为第 1 周</para>
 		/// </summary>
 		/// <param name="dateTime">目标时间</param>
 		/// <param name="firstDayOfWeek">一周的第一天为星期几</param>
 		/// <returns>时间为一年中的第几周</returns>
 		public static int GetWeekOfYear(DateTime dateTime, DayOfWeek firstDayOfWeek = DayOfWeek.Monday)
 		{
-			// 计算该年第一天是星期几
-			var startOfYear         = new DateTime(dateTime.Year, 1, 1);
-			var daysFromStartOfYear = (dateTime - startOfYear).Days;
-
-			// 计算该日期在一年中的第几周
-			var weekOfYear = (daysFromStartOfYear + (int) startOfYear.DayOfWeek - (int) firstDayOfWeek) / 7 + 1;
-
-			return weekOfYear;
-		}
-
-		/// <summary>
-		/// 将日期加上指定天数
-		/// </summary>
-		/// <param name="dateTime">起始日期</param>
-		/// <param name="days">附加天数</param>
-		/// <returns>加上指定天数的日期</returns>
-		public static DateTime AddDays(DateTime dateTime, int days)
-		{
-			return dateTime.AddDays(days);
-		}
-
-		/// <summary>
-		/// 将日期加上指定小时
-		/// </summary>
-		/// <param name="dateTime">起始日期</param>
-		/// <param name="hours">附加小时数</param>
-		/// <returns>加上指定小时数的日期</returns>
-		public static DateTime AddHours(DateTime dateTime, int hours)
-		{
-			return dateTime.AddHours(hours);
-		}
-
-		/// <summary>
-		/// 将日期加上指定分钟
-		/// </summary>
-		/// <param name="dateTime">起始日期</param>
-		/// <param name="minutes">附加分钟数</param>
-		/// <returns>加上指定分钟数的日期</returns>
-		public static DateTime AddMinutes(DateTime dateTime, int minutes)
-		{
-			return dateTime.AddMinutes(minutes);
-		}
-
-		/// <summary>
-		/// 将日期加上指定秒数
-		/// </summary>
-		/// <param name="dateTime">起始日期</param>
-		/// <param name="seconds">附加秒数</param>
-		/// <returns>加上指定秒数的日期</returns>
-		public static DateTime AddSeconds(DateTime dateTime, int seconds)
-		{
-			return dateTime.AddSeconds(seconds);
-		}
-
-		/// <summary>
-		/// 将日期加上指定毫秒数
-		/// </summary>
-		/// <param name="dateTime">起始日期</param>
-		/// <param name="milliseconds">附加毫秒数</param>
-		/// <returns>加上指定毫秒数的日期</returns>
-		public static DateTime AddMilliseconds(DateTime dateTime, int milliseconds)
-		{
-			return dateTime.AddMilliseconds(milliseconds);
+			return CultureInfo.InvariantCulture.Calendar.GetWeekOfYear(dateTime, CalendarWeekRule.FirstDay, firstDayOfWeek);
 		}
 
 		#endregion
@@ -374,15 +221,6 @@ namespace GameLogic.Kiwi
 		#region 时区相关函数
 
 		/// <summary>
-		/// 获取当前系统时区
-		/// </summary>
-		/// <returns>当前系统所在时区</returns>
-		public static TimeZoneInfo GetLocalTimeZone()
-		{
-			return TimeZoneInfo.Local;
-		}
-
-		/// <summary>
 		/// 将时间转换为特定时区时间
 		/// </summary>
 		/// <param name="dateTime">要转换的时间</param>
@@ -414,30 +252,9 @@ namespace GameLogic.Kiwi
 			}
 		}
 
-		/// <summary>
-		/// 获取时区偏移量
-		/// </summary>
-		/// <param name="timeZone">时区</param>
-		/// <param name="dateTime">目标时间</param>
-		/// <returns>目标时间相对指定时区的偏移量</returns>
-		public static TimeSpan GetTimeZoneOffset(TimeZoneInfo timeZone, DateTime dateTime)
-		{
-			return timeZone.GetUtcOffset(dateTime);
-		}
-
 		#endregion
 
 		#region 时间判断相关函数
-
-		/// <summary>
-		/// 判断指定年份是否是闰年
-		/// </summary>
-		/// <param name="year">年份</param>
-		/// <returns>指定年份是否是闰年</returns>
-		public static bool IsLeapYear(int year)
-		{
-			return DateTime.IsLeapYear(year);
-		}
 
 		/// <summary>
 		/// 判断指定时间是否是周末
@@ -471,7 +288,7 @@ namespace GameLogic.Kiwi
 		/// <returns>两个时间是否跨年</returns>
 		public static bool IsAcrossYear(DateTime dateTime1, DateTime dateTime2)
 		{
-			return Math.Abs((dateTime2 - dateTime1).TotalDays) >= 365;
+			return dateTime1.Year != dateTime2.Year;
 		}
 
 		/// <summary>
@@ -521,7 +338,7 @@ namespace GameLogic.Kiwi
 		/// <returns>两个时间是否为同一天</returns>
 		public static bool IsSameDay(DateTime dateTime1, DateTime dateTime2)
 		{
-			return dateTime1.Year == dateTime2.Year && dateTime1.Month == dateTime2.Month && dateTime1.Day == dateTime2.Day;
+			return dateTime1.Date == dateTime2.Date;
 		}
 
 		#endregion
@@ -536,14 +353,7 @@ namespace GameLogic.Kiwi
 		/// <returns>指定时间 N 月之后的时间</returns>
 		public static DateTime GetNextMonths(DateTime currentTime, int months = 1)
 		{
-			return new DateTime(currentTime.Year,
-			                    currentTime.Month,
-			                    currentTime.Day,
-			                    currentTime.Hour,
-			                    currentTime.Minute,
-			                    currentTime.Second,
-			                    currentTime.Millisecond)
-				.AddMonths(months);
+			return currentTime.AddMonths(months);
 		}
 
 		/// <summary>
@@ -554,14 +364,7 @@ namespace GameLogic.Kiwi
 		/// <returns>指定时间 N 天之后的时间</returns>
 		public static DateTime GetNextDays(DateTime currentTime, int days = 1)
 		{
-			return new DateTime(currentTime.Year,
-			                    currentTime.Month,
-			                    currentTime.Day,
-			                    currentTime.Hour,
-			                    currentTime.Minute,
-			                    currentTime.Second,
-			                    currentTime.Millisecond)
-				.AddDays(days);
+			return currentTime.AddDays(days);
 		}
 
 		/// <summary>
@@ -572,14 +375,7 @@ namespace GameLogic.Kiwi
 		/// <returns>指定时间 N 小时之后的时间</returns>
 		public static DateTime GetNextHours(DateTime currentTime, int hours)
 		{
-			return new DateTime(currentTime.Year,
-			                    currentTime.Month,
-			                    currentTime.Day,
-			                    currentTime.Hour,
-			                    currentTime.Minute,
-			                    currentTime.Second,
-			                    currentTime.Millisecond)
-				.AddHours(hours);
+			return currentTime.AddHours(hours);
 		}
 
 		/// <summary>
@@ -590,14 +386,7 @@ namespace GameLogic.Kiwi
 		/// <returns>指定时间 N 分钟之后的时间</returns>
 		public static DateTime GetNextMinutes(DateTime currentTime, int minutes)
 		{
-			return new DateTime(currentTime.Year,
-			                    currentTime.Month,
-			                    currentTime.Day,
-			                    currentTime.Hour,
-			                    currentTime.Minute,
-			                    currentTime.Second,
-			                    currentTime.Millisecond)
-				.AddMonths(minutes);
+			return currentTime.AddMinutes(minutes);
 		}
 
 		/// <summary>
@@ -608,14 +397,7 @@ namespace GameLogic.Kiwi
 		/// <returns>指定时间 N 秒数之后的时间</returns>
 		public static DateTime GetNextSeconds(DateTime currentTime, int seconds)
 		{
-			return new DateTime(currentTime.Year,
-			                    currentTime.Month,
-			                    currentTime.Day,
-			                    currentTime.Hour,
-			                    currentTime.Minute,
-			                    currentTime.Second,
-			                    currentTime.Millisecond)
-				.AddMonths(seconds);
+			return currentTime.AddSeconds(seconds);
 		}
 
 		/// <summary>
@@ -626,14 +408,7 @@ namespace GameLogic.Kiwi
 		/// <returns>指定时间 N 毫秒之后的时间</returns>
 		public static DateTime GetNextMilliseconds(DateTime currentTime, int milliseconds)
 		{
-			return new DateTime(currentTime.Year,
-			                    currentTime.Month,
-			                    currentTime.Day,
-			                    currentTime.Hour,
-			                    currentTime.Minute,
-			                    currentTime.Second,
-			                    currentTime.Millisecond)
-				.AddMonths(milliseconds);
+			return currentTime.AddMilliseconds(milliseconds);
 		}
 
 		/// <summary>
