@@ -158,6 +158,8 @@ namespace Kiwi.Editor.UI
 			text.verticalAlignment   = VerticalAlignmentOptions.Middle;
 			text.raycastTarget       = false;
 
+			MoveComponentAbove(go, go.GetComponent<KLabel>(), go.GetComponent<TextMeshProUGUI>());
+
 			MenuOption.PlaceUIElementRoot(go, menuCommand);
 		}
 
@@ -182,6 +184,8 @@ namespace Kiwi.Editor.UI
 			imageGraphic.sprite = GetBuiltinSprite("UISprite");
 			imageGraphic.type   = Image.Type.Sliced;
 
+			MoveComponentAbove(image, image.GetComponent<KImage>(), image.GetComponent<RichImage>());
+
 			var text = CreateChild("Text", go, typeof(TextMeshProUGUI), typeof(KLabel));
 			text.rectTransform().SetFullStretch();
 			var tmp = text.GetComponent<TextMeshProUGUI>();
@@ -192,6 +196,9 @@ namespace Kiwi.Editor.UI
 			tmp.horizontalAlignment = HorizontalAlignmentOptions.Center;
 			tmp.verticalAlignment   = VerticalAlignmentOptions.Middle;
 			tmp.raycastTarget       = false;
+
+			MoveComponentAbove(text, text.GetComponent<KLabel>(), text.GetComponent<TextMeshProUGUI>());
+
 
 			var button = go.GetComponent<Button>();
 			button.targetGraphic = imageGraphic;
@@ -370,8 +377,9 @@ namespace Kiwi.Editor.UI
 			fill.rectTransform().SetAnchoredPosition(0, 0);
 			fill.rectTransform().SetSize(10, 25);
 			var fillImage = fill.GetComponent<RichImage>();
-			fillImage.sprite = GetBuiltinSprite("UISprite");
-			fillImage.type   = Image.Type.Sliced;
+			fillImage.sprite        = GetBuiltinSprite("UISprite");
+			fillImage.type          = Image.Type.Sliced;
+			fillImage.raycastTarget = false;
 
 			MoveComponentAbove(fill, fill.GetComponent<KImage>(), fill.GetComponent<RichImage>());
 
@@ -425,11 +433,14 @@ namespace Kiwi.Editor.UI
 		[ MenuItem("GameObject/KiwiUI/Dropdown", false, CONST_DROPDOWN_PRIORITY) ]
 		public static void AddDropdown(MenuCommand menuCommand)
 		{
-			var go = CreateUIElement("m_kdrop", typeof(RichImage), typeof(KiwiDropdown),typeof(KDropdown));
+			var go = CreateUIElement("m_kdrop", typeof(RichImage), typeof(KiwiDropdown), typeof(KDropdown));
 			go.rectTransform().SetSize(300, 70);
 			var backgroundImage = go.GetComponent<RichImage>();
 			backgroundImage.sprite = GetBuiltinSprite("UISprite");
 			backgroundImage.type   = Image.Type.Sliced;
+
+			MoveComponentAbove(go, go.GetComponent<KiwiDropdown>(), go.GetComponent<RichImage>());
+			MoveComponentAbove(go, go.GetComponent<KDropdown>(), go.GetComponent<KiwiDropdown>());
 
 			var dropdown = go.GetComponent<KiwiDropdown>();
 
@@ -439,6 +450,7 @@ namespace Kiwi.Editor.UI
 			captionImage.rectTransform().SetAnchoredPosition(10, 0);
 			captionImage.rectTransform().SetSize(50, 50);
 			var captionRichImage = captionImage.GetComponent<RichImage>();
+			captionRichImage.raycastTarget = false;
 
 			MoveComponentAbove(captionImage, captionImage.GetComponent<KImage>(), captionImage.GetComponent<RichImage>());
 
@@ -463,6 +475,7 @@ namespace Kiwi.Editor.UI
 			arrow.rectTransform().SetSize(50, 50);
 			var arrowImage = arrow.GetComponent<RichImage>();
 			arrowImage.sprite = GetBuiltinSprite("DropdownArrow");
+			arrowImage.raycastTarget = false;
 
 			MoveComponentAbove(arrow, arrow.GetComponent<KImage>(), arrow.GetComponent<RichImage>());
 
@@ -531,12 +544,14 @@ namespace Kiwi.Editor.UI
 			itemCheckmark.rectTransform().SetAnchoredPosition(0, 0);
 			var itemCheckmarkImage = itemCheckmark.GetComponent<RichImage>();
 			itemCheckmarkImage.sprite = GetBuiltinSprite("Checkmark");
+			itemCheckmarkImage.raycastTarget = false;
 
 			var itemImage = CreateChild("Item Image", item, typeof(RichImage));
 			itemImage.rectTransform().SetAnchorPresets(AnchorHorizontal.Left, AnchorVertical.Middle);
 			itemImage.rectTransform().SetAnchoredPosition(40, 0);
 			itemImage.rectTransform().SetSize(50, 50);
 			var itemRichImage = itemImage.GetComponent<RichImage>();
+			itemRichImage.raycastTarget = false;
 
 			var itemText = CreateChild("Item Text", item, typeof(TextMeshProUGUI));
 			itemText.rectTransform().SetFullStretch();
